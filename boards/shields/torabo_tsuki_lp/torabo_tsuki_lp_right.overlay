@@ -21,6 +21,19 @@
 
         require-prior-idle-ms = <500>;
     };
+
+    // 慣性スクロール (https://github.com/mjmjm0101/zmk-input-processor-scroll-inertia)
+    // 慣性中の出力は後段の processor を通らず直接 HID に送られるため、
+    // 方向反転はこれより前に置き、縮小は scale / scale-div で後段の zip_scroll_scaler と揃える
+    scroll_inertia: scroll_inertia {
+        compatible = "zmk,input-processor-scroll-inertia";
+        #input-processor-cells = <0>;
+
+        axis      = <0>;   // 0: 縦横両方 / 1: 縦のみ / 2: 横のみ
+        scale     = <1>;   // zip_scroll_scaler 1 40 と同じ値にする
+        scale-div = <40>;
+        stop      = <2>;   // 慣性の終端 ≒ stop * scale * 125 / scale-div ≒ 6Hz
+    };
 };
 
 &pointing_listener {
@@ -49,9 +62,9 @@
         layers = <2>;
         input-processors = <
             &zip_xy_to_scroll_mapper
+            &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT // 上下逆転 (慣性にも効くよう scroll_inertia より前)
+            &scroll_inertia
             &zip_scroll_scaler 1 40
-            &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT // 上下逆転
-
         >;
     };
 };
