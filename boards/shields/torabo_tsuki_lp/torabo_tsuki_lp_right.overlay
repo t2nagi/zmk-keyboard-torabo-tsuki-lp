@@ -5,29 +5,48 @@
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
 
-&zip_temp_layer {
-    excluded-positions = < 
-        // https://zmk-physical-layout-converter.streamlit.app/
-           19 20 21
-           33 34 35 36
-        39 47 48
-           60
-    >;
+/ {
+    // zip_temp_layer の改良版 (src/input_processor_temp_layer_keep.c)
+    // excluded-positions のキー押下中はレイヤーを維持し、離した時点からタイムアウトを再計測する
+    zip_temp_layer_keep: zip_temp_layer_keep {
+        compatible = "zmk,input-processor-temp-layer-keep";
+        #input-processor-cells = <2>;
 
-    require-prior-idle-ms = <500>;
+        excluded-positions = <
+            // https://zmk-physical-layout-converter.streamlit.app/
+               19 20 21
+               33 34 35 36
+            39 47 48
+        >;
+
+        require-prior-idle-ms = <500>;
+    };
+
+    // 慣性スクロール (https://github.com/mjmjm0101/zmk-input-processor-scroll-inertia)
+    // 慣性中の出力は後段の processor を通らず直接 HID に送られるため、
+    // 方向反転はこれより前に置き、縮小は scale / scale-div で後段の zip_scroll_scaler と揃える
+    scroll_inertia: scroll_inertia {
+        compatible = "zmk,input-processor-scroll-inertia";
+        #input-processor-cells = <0>;
+
+        axis      = <0>;   // 0: 縦横両方 / 1: 縦のみ / 2: 横のみ
+        scale     = <1>;   // zip_scroll_scaler 1 40 と同じ値にする
+        scale-div = <40>;
+        stop      = <2>;   // 慣性の終端 ≒ stop * scale * 125 / scale-div ≒ 6Hz
+    };
 };
 
 &pointing_listener {
     input-processors = <
         &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-        &zip_temp_layer 1 1000
+        &zip_temp_layer_keep 1 5000
     >;
 
     options_1 {
         layers = <3>;
         input-processors = <
             &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            // &zip_xy_scaler 2 1
+            &zip_xy_scaler 4 1
         >;        
     };
 
@@ -35,7 +54,7 @@
         layers = <5>;
         input-processors = <
             &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_xy_scaler  2 3
+            &zip_xy_scaler  1 2
         >;        
     };
     
@@ -43,9 +62,9 @@
         layers = <2>;
         input-processors = <
             &zip_xy_to_scroll_mapper
+            &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT // 上下逆転 (慣性にも効くよう scroll_inertia より前)
+            &scroll_inertia
             &zip_scroll_scaler 1 40
-            // &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT // 上下逆転
-
         >;
     };
 };
