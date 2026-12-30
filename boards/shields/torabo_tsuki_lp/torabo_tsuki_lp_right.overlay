@@ -39,11 +39,11 @@
 &pointing_listener {
     input-processors = <
         &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-        &zip_temp_layer_keep 1 5000
+        &zip_temp_layer_keep 2 5000
     >;
 
     options_1 {
-        layers = <3>;
+        layers = <4>;
         input-processors = <
             &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
             &zip_xy_scaler 4 1
@@ -51,7 +51,7 @@
     };
 
     symbols {
-        layers = <5>;
+        layers = <6>;
         input-processors = <
             &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
             &zip_xy_scaler  1 2
@@ -59,7 +59,7 @@
     };
     
     scroll {
-        layers = <2>;
+        layers = <3>;
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT // 上下逆転 (慣性にも効くよう scroll_inertia より前)
