@@ -261,26 +261,24 @@
         };
 
         ONISHI_KEY(w, L, W)
-        ONISHI_KEY(e, U, E)
         ONISHI_KEY(r, JP_COMMA, R)
         ONISHI_KEY(t, JP_DOT, T)
         ONISHI_KEY(y, F, Y)
         ONISHI_KEY(u, W, U)
         ONISHI_KEY(i, R, I)
         ONISHI_KEY(o, Y, O)
-        ONISHI_KEY(a, E, A)
         ONISHI_KEY(s, I, S)
-        ONISHI_KEY(d, A, D)
+        ONISHI_KEY(d, U, D)
         ONISHI_KEY(f, O, F)
         ONISHI_KEY(g, JP_MINUS, G)
-        ONISHI_KEY(h, K, H)
-        ONISHI_KEY(j, T, J)
+        ONISHI_KEY(h, G, H)
+        ONISHI_KEY(j, K, J)
         ONISHI_KEY(k, N, K)
         ONISHI_KEY(l, S, L)
         ONISHI_KEY(semi, H, JP_SEMI)
         ONISHI_KEY(b, JP_SEMI, B)
-        ONISHI_KEY(n, G, N)
-        ONISHI_KEY(m, D, M)
+        ONISHI_KEY(n, D, N)
+        ONISHI_KEY(m, T, M)
         ONISHI_KEY(comma, M, JP_COMMA)
         ONISHI_KEY(dot, J, JP_DOT)
         ONISHI_KEY(minus, B, JP_MINUS)
@@ -312,12 +310,13 @@
             >;
         };
 
-        // 大西配列 (https://o24.works/layout/)  settings レイヤーの &tog 1 で ON/OFF
+        // 大西配列 (https://o24.works/layout/) をベースに A / E / U と K / G / T / D の位置を変更
+        // settings レイヤーの &tog 1 で ON/OFF
         onishi {
             bindings = <
 &trans      &trans      &trans      &trans      &trans      &trans                              &trans      &trans      &trans      &trans      &trans         &trans
-&trans      &kp Q       &oni_w      &oni_e      &oni_r      &oni_t                              &oni_y      &oni_u      &oni_i      &oni_o      &kp P          &trans
-&trans      &oni_a      &oni_s      &oni_d      &oni_f      &oni_g      &trans      &trans      &oni_h      &oni_j      &oni_k      &oni_l      &lt_oni_h 3 0  &trans
+&trans      &kp Q       &oni_w      &kp E       &oni_r      &oni_t                              &oni_y      &oni_u      &oni_i      &oni_o      &kp P          &trans
+&trans      &kp A       &oni_s      &oni_d      &oni_f      &oni_g      &trans      &trans      &oni_h      &oni_j      &oni_k      &oni_l      &lt_oni_h 3 0  &trans
 &trans      &kp Z       &kp X       &kp C       &kp V       &oni_b      &trans      &trans      &oni_n      &oni_m      &oni_comma  &oni_dot    &oni_minus     &trans
 &trans      &trans      &trans      &trans      &trans      &trans      &trans      &trans      &trans      &trans      &trans      &trans      &trans         &trans
             >;
