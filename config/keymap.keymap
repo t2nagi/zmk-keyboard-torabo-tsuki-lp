@@ -271,14 +271,14 @@
         ONISHI_KEY(d, U, D)
         ONISHI_KEY(f, O, F)
         ONISHI_KEY(g, JP_MINUS, G)
-        ONISHI_KEY(h, G, H)
-        ONISHI_KEY(j, K, J)
+        ONISHI_KEY(h, D, H)
+        ONISHI_KEY(j, T, J)
         ONISHI_KEY(k, N, K)
         ONISHI_KEY(l, S, L)
         ONISHI_KEY(semi, H, JP_SEMI)
         ONISHI_KEY(b, JP_SEMI, B)
-        ONISHI_KEY(n, D, N)
-        ONISHI_KEY(m, T, M)
+        ONISHI_KEY(n, G, N)
+        ONISHI_KEY(m, K, M)
         ONISHI_KEY(comma, M, JP_COMMA)
         ONISHI_KEY(dot, J, JP_DOT)
         ONISHI_KEY(minus, B, JP_MINUS)
@@ -310,7 +310,7 @@
             >;
         };
 
-        // 大西配列 (https://o24.works/layout/) をベースに A / E / U と K / G / T / D の位置を変更
+        // 大西配列 (https://o24.works/layout/) をベースに A / E / U と K / D の位置を変更
         // settings レイヤーの &tog 1 で ON/OFF
         onishi {
             bindings = <
